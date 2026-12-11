@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>광고주 병원 관리</title>
+  <style>
+    body { font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; margin: 40px; color: #222; }
+    h1 { margin-bottom: 4px; }
+    .summary { color: #666; margin-bottom: 20px; }
+    table { border-collapse: collapse; width: 100%; max-width: 900px; }
+    th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
+    th { background: #f5f5f7; }
+    td.money { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:hover td { background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>광고주 병원 목록</h1>
+  <p class="summary">
+    총 {{ hospitals|length }}곳 · 월 광고비 합계 {{ total_cost|floatformat:"0g" }}원 ·
+    <a href="/admin/hospitals/hospital/add/">+ 병원 추가(admin)</a>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>병원명</th>
+        <th>지역</th>
+        <th>진료과</th>
+        <th>월 광고비</th>
+        <th>담당자</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in hospitals %}
+      <tr>
+        <td>{{ h.name }}</td>
+        <td>{{ h.region }}</td>
+        <td>{{ h.department }}</td>
+        <td class="money">{{ h.monthly_ad_cost|floatformat:"0g" }}원</td>
+        <td>{{ h.manager }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">아직 등록된 병원이 없습니다. admin에서 추가해 주세요.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
